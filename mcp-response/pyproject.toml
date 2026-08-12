@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "response-mcp"
+version = "0.1.0"
+description = "Local Model Context Protocol (MCP) server for saving AI-generated responses as Markdown files"
+readme = "README.md"
+authors = [
+    { name = "Innolift Ventures" }
+]
+license = { text = "MIT" }
+keywords = ["mcp", "model-context-protocol", "ai", "llm", "mcp-server", "python", "uv"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+response-mcp = "main:main"
+
+[tool.hatch.build.targets.wheel]
+include = [
+    "main.py"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
